@@ -51,7 +51,14 @@
         "settings": {
           "bundleName": "com.training.activity3.i18n.i18n"
         }
-      }
+      },
+
+    "json":
+{
+  "type": "sap.ui.model.json.JSONModel",
+  "uri": "model/ProductsModel.json"
+}
+
     },
     "resources": {
       "css": [
@@ -73,20 +80,45 @@
         "viewPath": "com.training.activity3.view"
       },
       "routes": [
-        {
-          "name": "RouteMainView",
-          "pattern": ":?query:",
-          "target": [
+            {
+            "name": "RouteMainView",
+            "pattern": ":?query:",
+            "target": [
             "TargetMainView"
-          ]
-        }
-      ],
+            ]
+            },
+            {
+            "name": "RouteReviewPage",
+            "pattern": "Review/{firstName}",
+            "target": ["TargetReviewPage"]
+            }
+            ],
+
       "targets": {
-        "TargetMainView": {
-          "id": "MainView",
-          "name": "MainView"
-        }
-      }
+
+          "TargetMainView": {
+
+          "viewType": "XML",
+
+          "transition": "slide",
+
+          "clearControlAggregation": false,
+
+          "viewId": "MainView",
+
+          "viewName": "MainView"
+
+          },
+
+          "TargetReviewPage": {
+
+          "viewId": "ReviewPage",
+
+          "viewName": "ReviewPage"
+
+          }
+
+}
     },
     "rootView": {
       "viewName": "com.training.activity3.view.App",
